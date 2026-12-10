@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="weather-app">
+        <section class="weather-panel">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">WEATHER FORECAST</p>
+                    <h1 id="location">Loading...</h1>
+                    <p id="date" class="date"></p>
+                </div>
+
+                <form id="search-form" class="search">
+                    <input id="city-input" type="search" placeholder="Search city..." aria-label="City name">
+                    <button type="submit" aria-label="Search">⌕</button>
+                </form>
+            </header>
+
+            <div id="loading" class="loading">Loading weather...</div>
+            <div id="error" class="error" hidden></div>
+
+            <div id="weather-content" class="weather-content" hidden>
+                <div class="current-weather">
+                    <div class="temperature-wrap">
+                        <img id="weather-icon" class="weather-icon" src="" alt="">
+                        <div>
+                            <p id="temperature" class="temperature"></p>
+                            <p id="description" class="description"></p>
+                        </div>
+                    </div>
+                    <p id="feels-like" class="feels-like"></p>
+                </div>
+
+                <div class="details">
+                    <article>
+                        <span class="detail-icon">◉</span>
+                        <div>
+                            <p>Humidity</p>
+                            <strong id="humidity"></strong>
+                        </div>
+                    </article>
+                    <article>
+                        <span class="detail-icon">≋</span>
+                        <div>
+                            <p>Wind</p>
+                            <strong id="wind"></strong>
+                        </div>
+                    </article>
+                    <article>
+                        <span class="detail-icon">◌</span>
+                        <div>
+                            <p>Pressure</p>
+                            <strong id="pressure"></strong>
+                        </div>
+                    </article>
+                    <article>
+                        <span class="detail-icon">◐</span>
+                        <div>
+                            <p>Visibility</p>
+                            <strong id="visibility"></strong>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
